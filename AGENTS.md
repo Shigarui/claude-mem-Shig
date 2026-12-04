@@ -1,5 +1,52 @@
 # Claude-Mem architecture rules
 
+<!-- shared-rules:start -->
+## Shared rules for every AI agent (v1, 2026-12-04)
+Applies to Claude Code (work + personal), Claude desktop, Gemini CLI, Antigravity, Perplexity Computer, Vreach agents
+and the phone agent Gandalf. Source: `Biggby\Agent Rules\RULES.md`; don't edit this block here, edit the source and
+run its sync. If a project section below conflicts with this block, this block wins unless that section is headed
+"Project override" and says why.
+
+### 1. Who may do what
+| Action | You, in a live session with Grayson | Vreach Board / Autopilot / phone (unattended) |
+|---|---|---|
+| Read, run tests, edit code inside this project folder | yes | yes (edits only; no shell) |
+| Commit | yes, with a message matching the HANDOFF.md entry | **no**: Grayson's Approve on the Board commits |
+| Push to this repo's own remote | yes, at the end of the session (even if unfinished) | only if Grayson ticked "push" on Approve |
+| Force-push, rewrite history, delete branches or tags | **no** (ask first) | **no** |
+| New dependency | yes, note why in HANDOFF.md | yes, same note; the Reviewer flags it |
+| Paid API calls (company card: Claude API, OpenAI, paid Gemini) | ask first, with an estimate | only via Vreach's approval queue (auto only for Haiku ≤ $0.05) |
+| Publish, release, store upload, send a message, merge a PR, create accounts/repos | ask first | **no** |
+| Edit `~/.claude*/settings.json`, install plugins, change security settings | **no**: tell Grayson the exact steps | **no** |
+| Restart apps or servers | yes, except MeetingRec while it may be recording | Vreach's own restart only |
+| Work outside this project folder | only what the task needs, and say so | **no** |
+
+### 2. Never, in any tracked file, commit, HANDOFF.md or prompt sent elsewhere
+- Keys, tokens, passwords, cookies (they live in a `.env` next to the script; `.env.example` lists names only).
+- Store data, sales numbers, customer or employee personal data, or Grayson's personal details.
+- Inputs/outputs (Excel, CSV, PDF, exports, logs): local only, git-ignored. Licensed art (e.g. FF6 sprites) stays
+  in the hub, never in git or an APK.
+
+### 3. Every session
+1. Read AGENTS.md and HANDOFF.md first, then say the goal and next step in 2-3 lines.
+2. One feature or fix per session; match the existing style and folders.
+3. Before stopping (or when credits run low): update HANDOFF.md (what changed, next steps, open issues), then commit
+   and push per the table above. Create HANDOFF.md if missing (Current state, Next steps, Open issues, Session log).
+4. Apps: raise the version on every release (versionCode/versionName or the `vreach.app.json` version) and say so.
+5. Test before claiming done; say plainly what was not tested.
+
+### 4. Instruction files
+- `CLAUDE.md` is one line, `@AGENTS.md`; `GEMINI.md` is one line, `@./AGENTS.md`. Never expand or replace them;
+  project notes go in AGENTS.md (below this block) or HANDOFF.md.
+- A pre-commit hook enforces section 2 and this section. Don't bypass it (`--no-verify`) unless Grayson says to.
+
+### 5. Content
+- Evidence in plans, playbooks and reports: BIGGBY data or FBC insights only; never cite AI tools as sources.
+- "REA" means the morluto/rea tool. The phone agent is named Gandalf.
+- Shader / floating-point / overflow math: check it with the `ucas` MCP server when connected, and note it.
+- Shared preferences (services, Android framework, desktop UI): `G:\My Drive\Vreach Hub\reference\preferences\`.
+<!-- shared-rules:end -->
+
 Read [the observer lifecycle contract](docs/architecture/observer-lifecycle.md)
 before changing capture, queueing, retries, provider dispatch, or recovery.
 
