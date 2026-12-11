@@ -1,7 +1,7 @@
 # Claude-Mem architecture rules
 
 <!-- shared-rules:start -->
-## Shared rules for every AI agent (v1, 2026-12-04)
+## Shared rules for every AI agent (v3, 2026-12-10)
 Applies to Claude Code (work + personal), Claude desktop, Gemini CLI, Antigravity, Perplexity Computer, Vreach agents
 and the phone agent Gandalf. Source: `Biggby\Agent Rules\RULES.md`; don't edit this block here, edit the source and
 run its sync. If a project section below conflicts with this block, this block wins unless that section is headed
@@ -10,9 +10,9 @@ run its sync. If a project section below conflicts with this block, this block w
 ### 1. Who may do what
 | Action | You, in a live session with Grayson | Vreach Board / Autopilot / phone (unattended) |
 |---|---|---|
-| Read, run tests, edit code inside this project folder | yes | yes (edits only; no shell) |
-| Commit | yes, with a message matching the HANDOFF.md entry | **no**: Grayson's Approve on the Board commits |
-| Push to this repo's own remote | yes, at the end of the session (even if unfinished) | only if Grayson ticked "push" on Approve |
+| Read, edit, run commands, tests and builds inside this project folder | yes | yes (full access, like a live session) |
+| Commit | yes, with a message matching the HANDOFF.md entry | yes, only the files changed for the card; Approve accepts it, Reject drops it if not pushed |
+| Push to this repo's own remote | yes, at the end of the session (even if unfinished) | yes, after the tests pass |
 | Force-push, rewrite history, delete branches or tags | **no** (ask first) | **no** |
 | New dependency | yes, note why in HANDOFF.md | yes, same note; the Reviewer flags it |
 | Paid API calls (company card: Claude API, OpenAI, paid Gemini) | ask first, with an estimate | only via Vreach's approval queue (auto only for Haiku ≤ $0.05) |
@@ -32,7 +32,9 @@ run its sync. If a project section below conflicts with this block, this block w
 2. One feature or fix per session; match the existing style and folders.
 3. Before stopping (or when credits run low): update HANDOFF.md (what changed, next steps, open issues), then commit
    and push per the table above. Create HANDOFF.md if missing (Current state, Next steps, Open issues, Session log).
-4. Apps: raise the version on every release (versionCode/versionName or the `vreach.app.json` version) and say so.
+4. Apps: raise the version on every release (versionCode/versionName or the `vreach.app.json` version), copy every
+   newly created or updated app build (debug or release) into `G:\My Drive\Apps` named with its updated version number
+   (e.g. `<AppName>-<version>.apk`), and say so.
 5. Test before claiming done; say plainly what was not tested.
 
 ### 4. Instruction files
