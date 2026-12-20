@@ -1,16 +1,13 @@
 # Claude-Mem architecture rules
 
 <!-- shared-rules:start -->
-## Shared rules for every AI agent (v3, 2026-12-10)
-Applies to Claude Code (work + personal), Claude desktop, Gemini CLI, Antigravity, Perplexity Computer, Vreach agents
-and the phone agent Gandalf. Source: `Biggby\Agent Rules\RULES.md`; don't edit this block here, edit the source and
-run its sync. If a project section below conflicts with this block, this block wins unless that section is headed
-"Project override" and says why.
+## Shared rules for every AI agent (v4, 2026-12-19)
+Source: `Biggby\Agent Rules\RULES.md` (edit there, then run its sync; never edit this block in place). A project
+section below overrides this block only under a heading "Project override" that says why.
 
 ### 1. Who may do what
 | Action | You, in a live session with Grayson | Vreach Board / Autopilot / phone (unattended) |
 |---|---|---|
-| Read, edit, run commands, tests and builds inside this project folder | yes | yes (full access, like a live session) |
 | Commit | yes, with a message matching the HANDOFF.md entry | yes, only the files changed for the card; Approve accepts it, Reject drops it if not pushed |
 | Push to this repo's own remote | yes, at the end of the session (even if unfinished) | yes, after the tests pass |
 | Force-push, rewrite history, delete branches or tags | **no** (ask first) | **no** |
@@ -24,28 +21,21 @@ run its sync. If a project section below conflicts with this block, this block w
 ### 2. Never, in any tracked file, commit, HANDOFF.md or prompt sent elsewhere
 - Keys, tokens, passwords, cookies (they live in a `.env` next to the script; `.env.example` lists names only).
 - Store data, sales numbers, customer or employee personal data, or Grayson's personal details.
-- Inputs/outputs (Excel, CSV, PDF, exports, logs): local only, git-ignored. Licensed art (e.g. FF6 sprites) stays
-  in the hub, never in git or an APK.
+- Inputs/outputs (Excel, CSV, PDF, exports, logs): local only, git-ignored.
 
 ### 3. Every session
-1. Read AGENTS.md and HANDOFF.md first, then say the goal and next step in 2-3 lines.
+1. Read the top of HANDOFF.md first, then say the goal and next step in 2-3 lines.
 2. One feature or fix per session; match the existing style and folders.
 3. Before stopping (or when credits run low): update HANDOFF.md (what changed, next steps, open issues), then commit
    and push per the table above. Create HANDOFF.md if missing (Current state, Next steps, Open issues, Session log).
-4. Apps: raise the version on every release (versionCode/versionName or the `vreach.app.json` version), copy every
-   newly created or updated app build (debug or release) into `G:\My Drive\Apps` named with its updated version number
-   (e.g. `<AppName>-<version>.apk`), and say so.
+4. Apps: raise the version on every release and copy every new build (debug or release) to
+   `G:\My Drive\Apps\<AppName>-<version>.apk` (or the app's file type), and say so.
 5. Test before claiming done; say plainly what was not tested.
 
-### 4. Instruction files
-- `CLAUDE.md` is one line, `@AGENTS.md`; `GEMINI.md` is one line, `@./AGENTS.md`. Never expand or replace them;
-  project notes go in AGENTS.md (below this block) or HANDOFF.md.
-- A pre-commit hook enforces section 2 and this section. Don't bypass it (`--no-verify`) unless Grayson says to.
-
-### 5. Content
+### 4. Instruction files and content
+- `CLAUDE.md` stays the one line `@AGENTS.md` and `GEMINI.md` the one line `@./AGENTS.md`; notes go in AGENTS.md
+  or HANDOFF.md. A pre-commit hook enforces this and section 2; no `--no-verify` unless Grayson says so.
 - Evidence in plans, playbooks and reports: BIGGBY data or FBC insights only; never cite AI tools as sources.
-- "REA" means the morluto/rea tool. The phone agent is named Gandalf.
-- Shader / floating-point / overflow math: check it with the `ucas` MCP server when connected, and note it.
 - Shared preferences (services, Android framework, desktop UI): `G:\My Drive\Vreach Hub\reference\preferences\`.
 <!-- shared-rules:end -->
 
