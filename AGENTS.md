@@ -1,7 +1,7 @@
 # Claude-Mem architecture rules
 
 <!-- shared-rules:start -->
-## Shared rules for every AI agent (v4, 2026-12-19)
+## Shared rules for every AI agent (v5, 2026-12-22)
 Source: `Biggby\Agent Rules\RULES.md` (edit there, then run its sync; never edit this block in place). A project
 section below overrides this block only under a heading "Project override" that says why.
 
@@ -28,8 +28,10 @@ section below overrides this block only under a heading "Project override" that 
 2. One feature or fix per session; match the existing style and folders.
 3. Before stopping (or when credits run low): update HANDOFF.md (what changed, next steps, open issues), then commit
    and push per the table above. Create HANDOFF.md if missing (Current state, Next steps, Open issues, Session log).
-4. Apps: raise the version on every release and copy every new build (debug or release) to
-   `G:\My Drive\Apps\<AppName>-<version>.apk` (or the app's file type), and say so.
+4. Apps: any change that adds a feature or changes how the code fundamentally works must raise the version, in the
+   same commit and before building (Android: `versionName` and `versionCode`). Minor fixes and UI corrections don't
+   need to. Show the version in the app. Copy every new build (debug or release) to
+   `G:\My Drive\Apps\<AppName>-<version>.apk` (or the app's file type), and say the version and what changed.
 5. Test before claiming done; say plainly what was not tested.
 
 ### 4. Instruction files and content
