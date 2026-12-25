@@ -1,7 +1,7 @@
 # Claude-Mem architecture rules
 
 <!-- shared-rules:start -->
-## Shared rules for every AI agent (v8, 2026-12-25)
+## Shared rules for every AI agent (v9, 2026-12-25)
 Source: `Biggby\Agent Rules\RULES.md` (edit there, then run its sync; never edit this block in place). A project
 section below overrides this block only under a heading "Project override" that says why.
 
@@ -39,6 +39,8 @@ section below overrides this block only under a heading "Project override" that 
    every other chat in every tool, short tests first. On ASK (long wait), ask Grayson if an emulator will do; unattended,
    keep calling `wait ID` (he answers in Vreach). Use only the device it gives you (`adb -s`); never stop or wipe an
    emulator, or kill an adb server, that you didn't start. In a sandbox, run it outside, like adb.
+   Always finish with `done ID` (`run` does it): that starts a check every 10 minutes that puts the phone to sleep once no
+   chat has used it, and nobody has touched it, for 10 minutes. Don't put it to sleep yourself while others may need it.
 7. Private GitHub repos, live or unattended: when a build is finished (tests pass, and no troubleshooting or fixes are still open),
    release it without asking. Update README and HANDOFF.md, commit, push, then `gh release create v<version>` on that
    commit, titled `<App> <version>`, with the built file attached and short notes on what changed (repos with several apps:
